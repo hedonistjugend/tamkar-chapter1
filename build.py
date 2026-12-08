@@ -86,29 +86,52 @@ LINE_NAR = re.compile(r'^\(Narration(?:\|([A-Za-z_]+(?::[A-Za-z_]+)?))?\)\s*(.*)
 LINE_SPK = re.compile(r'^\[([A-Za-z]+)(?::([A-Za-z_]+))?\]\s*(.*)$')
 
 def parse_md(text):
-    steps, scene, cur_title = [], None, ''
+    """v4: '## Scene' headings no longer create steps (title cards are gone). Tags that followed such a heading
+    (e.g. the scene {INV} snapshot) wait in `pending` and join the next step. {TIME ...} is its own step;
+    {SRC Label | url} attaches to the step directly above it."""
+    steps, scene, cur_title, pending, boundary = [], None, '', [], False
+    legend_done = False
     for raw in text.splitlines():
         line = raw.strip()
-        if not line or line.startswith('# ') or line.startswith('---'): continue
+        if not line: continue
+        if line.startswith('# '): continue
+        if line.startswith('---'):
+            if scene == 'legend': legend_done = True; scene = None
+            continue
         if line.startswith('## '):
             t = line[3:].strip()
             if t.lower().startswith('legend'): scene = 'legend'; continue
-            scene = None; cur_title = t
-            steps.append({'t': 'scene', 'title': t, 'tags': []}); continue
+            scene = None; cur_title = t; boundary = True
+            continue                                   # v4: no scene title card
         if scene == 'legend': continue
-        if not steps: continue          # preamble / legend text
         if line.startswith('{'):
-            for tg in re.findall(r'\{([^{}]*)\}', line):
-                steps[-1]['tags'].append(tg)
+            tags = re.findall(r'\{([^{}]*)\}', line)
+            for tg in tags:
+                mt = re.match(r'^\s*TIME\b\s*(.*)$', tg, re.S | re.I)
+                ms = re.match(r'^\s*SRC\b\s*(.*)$', tg, re.S | re.I)
+                if mt:
+                    steps.append({'t': 'time', 'text': mt.group(1).strip(), 'scene': cur_title, 'tags': pending}); pending = []
+                    boundary = False
+                elif ms:
+                    body = ms.group(1); lab, _, url = body.rpartition('|')
+                    lab, url = lab.strip(), url.strip()
+                    if not lab or not re.match(r'^https?://', url): W(f'bad SRC tag {{{tg}}} (want {{SRC Label | https://url}})'); continue
+                    if not steps: W(f'SRC before any step: {{{tg}}}'); continue
+                    if steps[-1]['t'] == 'line' and steps[-1].get('who'): W(f'SRC attached to a dialogue step: {{{tg}}}')
+                    steps[-1].setdefault('src', []).append([lab, url])
+                else:
+                    if steps and not boundary: steps[-1]['tags'].append(tg)
+                    else: pending.append(tg)
             continue
         m = LINE_NAR.match(line)
         if m:
-            steps.append({'t': 'line', 'who': '', 'port': (m.group(1) or 'keep').lower(), 'text': m.group(2), 'scene': cur_title, 'tags': []}); continue
+            steps.append({'t': 'line', 'who': '', 'port': (m.group(1) or 'keep').lower(), 'text': m.group(2), 'scene': cur_title, 'tags': pending}); pending = []; boundary = False; continue
         m = LINE_SPK.match(line)
         if m:
             sp, emo = m.group(1), (m.group(2) or 'neutral').lower()
-            steps.append({'t': 'line', 'who': sp, 'port': f'{sp.lower()}:{emo}', 'text': m.group(3), 'scene': cur_title, 'tags': []}); continue
-        if scene is None and steps: W(f'unparsed line ignored: {line[:70]}')
+            steps.append({'t': 'line', 'who': sp, 'port': f'{sp.lower()}:{emo}', 'text': m.group(3), 'scene': cur_title, 'tags': pending}); pending = []; boundary = False; continue
+        if legend_done or steps: W(f'unparsed line ignored: {line[:70]}')
+    if pending: W(f'{len(pending)} tag(s) after the last step ignored')
     return steps
 
 # ---------------------------------------------------------------- inventory simulation (also used for checks)
@@ -129,9 +152,10 @@ def build_steps(md_text):
     scene_inv = {}
     for k, s in enumerate(raw):
         out = {'t': s['t']}
-        if s['t'] == 'scene': out['title'] = s['title']
+        if s['t'] == 'time': out.update(text=s['text'], scene=s['scene'])
         else:
             out.update(who=s['who'], text=s['text'], scene=s['scene'])
+            if s.get('src'): out['src'] = s['src']
             p = s['port']
             if p == 'keep': pass
             elif p == 'none': focus = None
