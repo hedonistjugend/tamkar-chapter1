@@ -4,10 +4,12 @@
 <title>Tamkar — Chapter 1: The Man Who Needed Nothing</title>
 <meta name="description" content="Ur, c. 2000 BC. A potter's son discovers barter, silver, trust, middlemen and markets. Scroll to read.">
 <meta name="theme-color" content="#1b1d3a">
-<!-- tamkar-v2 -->
+<!-- tamkar-v3 -->
 <style>
+@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/Geist-Italic-Variable.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{background:#120f1c;color:#fff;font-family:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 #track{position:relative}
 .step{height:70vh}
 .step.scene{height:90vh}
@@ -31,7 +33,8 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 #box.narr #who{left:clamp(18px,3vw,36px)}
 #text{font-size:clamp(17px,2.05vw,28px);line-height:1.5;text-shadow:0 1px 0 rgba(0,0,0,.5);min-height:3em}
 #text.narr{font-style:italic;color:#f1e6cf}
-#arrow{position:absolute;right:22px;bottom:14px;width:0;height:0;border:9px solid transparent;border-top:12px solid #fff;border-bottom:0;animation:bob 1s infinite}
+body{cursor:pointer}
+#arrow{position:absolute;right:22px;bottom:14px;cursor:pointer;width:0;height:0;border:9px solid transparent;border-top:12px solid #fff;border-bottom:0;animation:bob 1s infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
 #card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vw;
  background:radial-gradient(ellipse at center,rgba(15,10,25,.55),rgba(15,10,25,.85));opacity:0;pointer-events:none;transition:opacity .6s}
@@ -65,7 +68,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 /* panel */
 #bag{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:calc(40*var(--u));top:calc(70*var(--u));width:calc(440*var(--u));height:calc(200*var(--u));z-index:4;
  background:rgba(9,15,38,.84);border:1px solid rgba(120,150,210,.27);border-radius:calc(6*var(--u));box-shadow:0 calc(6*var(--u)) calc(24*var(--u)) rgba(0,0,0,.35);
- font-family:"Liberation Sans",Arial,Helvetica,sans-serif;transition:opacity .4s,border-color .5s,box-shadow .5s}
+ font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif;transition:opacity .4s,border-color .5s,box-shadow .5s}
 #bag.off{opacity:0}
 #bag::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(3*var(--u));background:linear-gradient(90deg,rgba(205,222,255,.47),#CDDEFF 50%,rgba(205,222,255,.47));border-radius:calc(6*var(--u)) calc(6*var(--u)) 0 0}
 #bag .tab{position:absolute;left:calc(20*var(--u));top:0;transform:translateY(-50%);height:calc(48*var(--u));display:flex;align-items:center;padding:0 calc(18*var(--u));background:rgba(12,20,50,.92);
@@ -87,7 +90,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 .slot.promise{border:calc(2*var(--u)) solid #FFD36A;background:#342810;box-shadow:0 0 calc(10*var(--u)) rgba(255,211,106,.45)}
 .slot.promise .n{color:#FFD36A}
 /* popups */
-#pops{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:calc(40*var(--u));top:calc(310*var(--u));width:0;height:0;z-index:8;pointer-events:none;font-family:"Liberation Sans",Arial,Helvetica,sans-serif}
+#pops{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:calc(40*var(--u));top:calc(310*var(--u));width:0;height:0;z-index:8;pointer-events:none;font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif}
 .pop{position:absolute;right:0;height:calc(80*var(--u));display:flex;align-items:center;gap:calc(16*var(--u));padding:0 calc(22*var(--u)) 0 calc(20*var(--u));white-space:nowrap;
  background:rgba(9,15,38,.92);border:calc(2*var(--u)) solid;border-left:calc(8*var(--u)) solid;border-radius:calc(6*var(--u));font-weight:700;font-size:calc(34*var(--u));opacity:0}
 .pop img{width:calc(64*var(--u));height:calc(64*var(--u));image-rendering:pixelated}
@@ -97,7 +100,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 /* trade / offer card */
 #offer{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:calc(70*var(--u));bottom:calc(var(--boxtop,26vh) + calc(70*var(--u)));width:calc(560*var(--u));height:calc(200*var(--u));z-index:4;
  background:rgba(9,15,38,.84);border:calc(2*var(--u)) solid #C8DCFF;border-radius:calc(6*var(--u));opacity:0;pointer-events:none;transition:opacity .2s,border-color .25s,box-shadow .25s;
- font-family:"Liberation Sans",Arial,Helvetica,sans-serif;color:#F5F7FF}
+ font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif;color:#F5F7FF}
 #offer.on{opacity:1}#offer.hide{opacity:0}
 #offer .tab{position:absolute;left:calc(20*var(--u));top:0;transform:translateY(-50%);height:calc(44*var(--u));display:flex;align-items:center;padding:0 calc(16*var(--u));background:rgba(12,20,50,.95);
  border:calc(2*var(--u)) solid;border-color:inherit;border-radius:calc(4*var(--u));font-weight:700;font-size:calc(26*var(--u));white-space:nowrap;color:#F5F7FF}
@@ -139,7 +142,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 #offer.st-price .eq{display:block;font-size:calc(46*var(--u));font-weight:700;color:#FFD36A;margin:calc(-28*var(--u)) calc(6*var(--u)) 0}
 #offer.compact .cs{width:calc(58*var(--u));height:calc(58*var(--u))}#offer.compact .cs img{width:calc(50*var(--u));height:calc(50*var(--u))}
 /* promise reveal */
-#rev{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;font-family:"Liberation Sans",Arial,Helvetica,sans-serif}
+#rev{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif}
 #rev.on{opacity:1}
 #rev .rays{position:absolute;left:50%;top:35%;width:calc(1100*var(--u));height:calc(1100*var(--u));margin:calc(-550*var(--u)) 0 0 calc(-550*var(--u));border-radius:50%;
  background:repeating-conic-gradient(rgba(255,211,106,.15) 0 11.25deg,transparent 11.25deg 22.5deg);
@@ -181,7 +184,15 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
  #stage.othercard #offer{bottom:auto;top:calc(300*var(--u))}
  #stage.othercard #portrait2{height:min(50vh,90vw)}
 }
-@media (prefers-reduced-motion:reduce){#rev .rays{animation:none}.slot,#portrait2{transition:none}}
+/* ---- v3: speaker focus (VN convention). Both on screen: the speaker is in front, full brightness;
+   the other goes behind (under Tamkar / the dialogue box), brightness(.6), shifted toward its own edge. ~250ms ---- */
+#portrait{transition:filter .25s,transform .25s,translate .25s,opacity .6s}
+#portrait.dim{filter:brightness(.6) saturate(.75)}
+#portrait2{transition:opacity .35s,transform .4s,right .45s,filter .25s,translate .25s}
+#portrait.back{z-index:1;filter:brightness(.6) saturate(.75);translate:-4vw 0}
+#portrait2.back{z-index:1;filter:brightness(.6) saturate(.75);translate:5vw 0}
+@media (min-aspect-ratio:1/1){#portrait.back{translate:-1.5vw 0}#portrait2.back{translate:2.5vw 0}}
+@media (prefers-reduced-motion:reduce){#portrait,#portrait2{transition:none}#rev .rays{animation:none}.slot{transition:none}}
 </style></head><body>
 <div id="stage">
  <div id="bg"></div>
@@ -203,12 +214,12 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
  <div id="pops"></div>
  <div id="card"><div class="k"></div><div class="t"></div><div class="s"></div></div>
  <div id="prog"></div>
- <div id="hint">Scroll to read</div>
+ <div id="hint">Scroll or tap to read</div>
 </div>
 <div id="ruler"></div>
 <div id="track"></div>
 <script>
-/* tamkar-v2 — generated by build.py from template.html + chapter1_en.md. Do not edit index.html by hand. */
+/* tamkar-v3 — generated by build.py from template.html + chapter1_en.md. Do not edit index.html by hand. */
 const DATA={"steps":[{"t":"scene","title":"Scene 1 — Too many pots","beats":[{"snap":{"c":{"pot":200,"old_fish":3,"silver":2,"tablet":1},"o":["pot","old_fish","silver","tablet"]}}]},{"t":"line","who":"","text":"Ur, on the Euphrates. Heat, flies, the smell of fish and smoke.","scene":"Scene 1 — Too many pots","focus":null,"tem":"neutral","beats":[]},{"t":"line","who":"","text":"Tamkar, 20, son of a potter, sits in front of two hundred unsold pots.","scene":"Scene 1 — Too many pots","focus":["tamkar","deadpan"],"tem":"deadpan","beats":[]},{"t":"line","who":"","text":"Plenty of people want pots. They just have nothing he wants in return.","scene":"Scene 1 — Too many pots","focus":["tamkar","deadpan"],"tem":"deadpan","beats":[]},{"t":"line","who":"Fisherman","text":"I'll take two pots. I'll pay in fish.","scene":"Scene 1 — Too many pots","focus":["fisherman","neutral"],"tem":"deadpan","beats":[{"card":{"kind":"offer","state":"pending","who":"Fisherman","tam":false,"give":[["fish",3]],"get":[["pot",2]],"note":""}}]},{"t":"line","who":"Tamkar","text":"We already have fish. Yesterday's. It's becoming a problem.","scene":"Scene 1 — Too many pots","focus":["tamkar","deadpan"],"tem":"deadpan","beats":[]},{"t":"line","who":"Fisherman","text":"Then I can't help you.","scene":"Scene 1 — Too many pots","focus":["fisherman","disappointed"],"tem":"deadpan","beats":[{"card":{"kind":"offer","state":"refused","who":"Fisherman","tam":false,"give":[["fish",3]],"get":[["pot",2]],"note":""}}]},{"t":"line","who":"","text":"Barter only works when both sides want each other's stuff at the same moment. Economists call it the \"double coincidence of wants\". Tamkar called it \"nobody bought anything again\".","scene":"Scene 1 — Too many pots","focus":["tamkar","deadpan"],"tem":"deadpan","beats":[]},{"t":"scene","title":"Scene 2 — The temple counts everything","beats":[{"snap":{"c":{"pot":200,"old_fish":3,"silver":2,"tablet":1},"o":["pot","old_fish","silver","tablet"]}}]},{"t":"line","who":"","text":"The temple was employer, warehouse and accounting department in one.","scene":"Scene 2 — The temple counts everything","focus":["scribe","bored"],"tem":"deadpan","beats":[]},{"t":"line","who":"","text":"Everything there was valued in two units: barley and silver.","scene":"Scene 2 — The temple counts everything","focus":["scribe","bored"],"tem":"deadpan","beats":[]},{"t":"line","who":"Scribe","text":"Your pots are worth half a shekel per ten.","scene":"Scene 2 — The temple counts everything","focus":["scribe","bored"],"tem":"deadpan","beats":[{"card":{"kind":"price","state":"price","who":"Scribe","give":[],"get":[],"row":[["pot",10],["silver",0.5],["barley",5]]}}]},{"t":"line","who":"Tamkar","text":"Who decided that?","scene":"Scene 2 — The temple counts everything","focus":["tamkar","thinking"],"tem":"thinking","beats":[]},{"t":"line","who":"Scribe","text":"The tablet.","scene":"Scene 2 — The temple counts everything","focus":["scribe","bored"],"tem":"thinking","beats":[]},{"t":"line","who":"Tamkar","text":"And who wrote the tablet?","scene":"Scene 2 — The temple counts everything","focus":["tamkar","smirk"],"tem":"smirk","beats":[]},{"t":"line","who":"Scribe","text":"You ask inconvenient questions for a potter's son.","scene":"Scene 2 — The temple counts everything","focus":["scribe","eyebrow"],"tem":"smirk","beats":[]},{"t":"line","who":"","text":"He asks inconvenient questions. He also sells twenty pots at the posted price.","scene":"Scene 2 — The temple counts everything","focus":["scribe","eyebrow"],"tem":"smirk","beats":[{"card":{"kind":"trade","state":"accepted","who":"Scribe","give":[["pot",20]],"get":[["silver",1]],"note":""},"d":[["pot",-20],["silver",1]]}]},{"t":"line","who":"","text":"Then, just to see it work, he swaps the silver for barley at the posted rate. The tablet is right both ways.","scene":"Scene 2 — The temple counts everything","focus":["tamkar","thinking"],"tem":"thinking","beats":[{"card":{"kind":"trade","state":"accepted","who":"Scribe","give":[["silver",1]],"get":[["barley",10]],"note":""},"d":[["silver",-1],["barley",10]]}]},{"t":"line","who":"","text":"Lesson one: if everyone accepts one thing, the fisherman doesn't need to want pots. He just needs to want silver. And everyone wants silver.","scene":"Scene 2 — The temple counts everything","focus":["tamkar","smirk"],"tem":"smirk","beats":[]},{"t":"scene","title":"Scene 3 — Scales and suspicion","beats":[{"snap":{"c":{"pot":180,"old_fish":3,"silver":2,"barley":10,"tablet":1},"o":["pot","old_fish","silver","tablet","barley"]}}]},{"t":"line","who":"","text":"No coins yet. Silver is rings, wire and chopped bars. A shekel is a weight, about 8 grams.","scene":"Scene 3 — Scales and suspicion","focus":null,"tem":"smirk","beats":[]},{"t":"line","who":"","text":"A buyer wants twenty pots. They agree on one shekel. They do not agree on what a shekel is.","scene":"Scene 3 — Scales and suspicion","focus":["buyer","neutral"],"tem":"smirk","beats":[{"card":{"kind":"offer","state":"pending","who":"Buyer","tam":false,"give":[["silver",1]],"get":[["pot",20]],"note":""}}]},{"t":"line","who":"Buyer","text":"Your weights are a bit light.","scene":"Scene 3 — Scales and suspicion","focus":["buyer","neutral"],"tem":"smirk","beats":[]},{"t":"line","who":"Tamkar","text":"Your silver is a bit dull.","scene":"Scene 3 — Scales and suspicion","focus":["tamkar","deadpan"],"tem":"deadpan","beats":[]},{"t":"line","who":"Buyer","text":"That's a noble patina.","scene":"Scene 3 — Scales and suspicion","focus":["buyer","amused"],"tem":"deadpan","beats":[]},{"t":"line","who":"Tamkar","text":"That's lead.","scene":"Scene 3 — Scales and suspicion","focus":["tamkar","smirk"],"tem":"smirk","beats":[{"card":{"kind":"offer","state":"refused","who":"Buyer","tam":false,"give":[["silver",1]],"get":[["pot",20]],"note":""}}]},{"t":"line","who":"","text":"Tamkar buys a set of weights stamped by the temple. They cost a shekel. Everyone believes them, which is the whole point.","scene":"Scene 3 — Scales and suspicion","focus":["tamkar","thinking"],"tem":"thinking","beats":[{"card":{"kind":"trade","state":"accepted","who":"Scribe","give":[["silver",1]],"get":[["weights",1]],"note":""},"d":[["silver",-1],["weights",1]]}]},{"t":"line","who":"Buyer","text":"Fine. Real silver this time.","scene":"Scene 3 — Scales and suspicion","focus":["buyer","neutral"],"tem":"thinking","beats":[{"card":{"kind":"trade","state":"accepted","who":"Buyer","give":[["pot",20]],"get":[["silver",1]],"note":""},"d":[["pot",-20],["silver",1]]}]},{"t":"line","who":"","text":"Lesson two: trust costs money. Honest traders get repeat customers. The rest trade with everyone exactly once.","scene":"Scene 3 — Scales and suspicion","focus":["buyer","amused"],"tem":"thinking","beats":[]},{"t":"scene","title":"Scene 4 — The man who needed nothing","beats":[{"snap":{"c":{"pot":160,"old_fish":3,"silver":2,"barley":10,"tablet":1,"weights":1},"o":["pot","old_fish","silver","tablet","barley","weights"]}}]},{"t":"line","who":"","text":"At night, over his tablets, Tamkar has the idea this whole story starts from.","scene":"Scene 4 — The man who needed nothing","focus":["tamkar","thinking"],"tem":"thinking","beats":[]},{"t":"line","who":"Tamkar","text":"What if I don't need anything at all?","scene":"Scene 4 — The man who needed nothing","focus":["tamkar","thinking"],"tem":"thinking","beats":[]},{"t":"line","who":"","text":"First, yesterday's fish go into the river. The river accepts them without negotiation.","scene":"Scene 4 — The man who needed nothing","focus":["tamkar","neutral"],"tem":"neutral","beats":[{"d":[["old_fish",-3]]}]},{"t":"line","who":"","text":"He buys fresh fish he doesn't need. The fisherman has never been so happy to see silver.","scene":"Scene 4 — The man who needed nothing","focus":["fisherman","neutral"],"tem":"neutral","beats":[{"card":{"kind":"trade","state":"accepted","who":"Fisherman","give":[["silver",2]],"get":[["fish",6]],"note":""},"d":[["silver",-2],["fish",6]]}]},{"t":"line","who":"","text":"And sells them to people who do. A little higher.","scene":"Scene 4 — The man who needed nothing","focus":["buyer","neutral"],"tem":"neutral","beats":[{"card":{"kind":"trade","state":"accepted","who":"Buyer","give":[["fish",6]],"get":[["silver",4]],"note":""},"d":[["fish",-6],["silver",4]]}]},{"t":"line","who":"","text":"Tamkar's definition of \"a little\" is generous. So he does it again, with wool he doesn't need.","scene":"Scene 4 — The man who needed nothing","focus":["tamkar","smirk"],"tem":"smirk","beats":[{"card":{"kind":"trade","state":"accepted","who":"Shepherd","give":[["silver",3]],"get":[["wool",12]],"note":""},"d":[["silver",-3],["wool",12]]},{"card":{"kind":"trade","state":"accepted","who":"Weaver","give":[["wool",4]],"get":[["silver",2]],"note":""},"d":[["wool",-4],["silver",2]]}]},{"t":"line","who":"Father","text":"You don't fish, you don't weave, you don't make pots. Where does your money come from?","scene":"Scene 4 — The man who needed nothing","focus":["father","skeptical"],"tem":"smirk","beats":[]},{"t":"line","who":"Tamkar","text":"I help people find each other.","scene":"Scene 4 — The man who needed nothing","focus":["tamkar","smirk"],"tem":"smirk","beats":[]},{"t":"line","who":"Father","text":"Sounds like fraud.","scene":"Scene 4 — The man who needed nothing","focus":["father","skeptical"],"tem":"smirk","beats":[]},{"t":"line","who":"Tamkar","text":"It's called being a middleman. But I see your point.","scene":"Scene 4 — The man who needed nothing","focus":["tamkar","laughing"],"tem":"laughing","beats":[]},{"t":"line","who":"","text":"The gap between his buy and sell price will one day be called the \"spread\", and people will complain about it in broker reviews.","scene":"Scene 4 — The man who needed nothing","focus":["tamkar","smirk"],"tem":"smirk","beats":[]},{"t":"scene","title":"Scene 5 — The kārum","beats":[{"snap":{"c":{"pot":160,"silver":3,"barley":10,"tablet":1,"weights":1,"wool":8},"o":["pot","tablet","barley","weights","silver","wool"]}}]},{"t":"line","who":"","text":"The idea was too good. Competitors appear, and all the traders gather at the riverside quay: the kārum.","scene":"Scene 5 — The kārum","focus":["rival","smug"],"tem":"smirk","beats":[]},{"t":"line","who":"","text":"Tamkar's price for his wool: four silver. The buyer is thinking about it.","scene":"Scene 5 — The kārum","focus":["rival","smug"],"tem":"smirk","beats":[{"card":{"kind":"offer","state":"pending","who":"Tamkar","tam":true,"give":[["wool",8]],"get":[["silver",4]],"note":""}}]},{"t":"line","who":"Rival","text":"I'll sell the same wool a quarter shekel cheaper.","scene":"Scene 5 — The kārum","focus":["rival","smug"],"tem":"smirk","beats":[{"card":{"kind":"offer","state":"refused","who":"Tamkar","tam":true,"give":[["wool",8]],"get":[["silver",4]],"note":""}},{"card":{"kind":"offer","state":"pending","who":"Rival","tam":false,"give":[["wool",8]],"get":[["silver",3]],"note":""}}]},{"t":"line","who":"Tamkar","text":"A quarter...?","scene":"Scene 5 — The kārum","focus":["tamkar","surprised"],"tem":"surprised","beats":[]},{"t":"line","who":"Tamkar","text":"Then I'll go a third cheaper.","scene":"Scene 5 — The kārum","focus":["tamkar","smirk"],"tem":"smirk","beats":[{"card":{"kind":"offer","state":"refused","who":"Rival","tam":false,"give":[["wool",8]],"get":[["silver",3]],"note":""}},{"card":{"kind":"offer","state":"pending","who":"Tamkar","tam":true,"give":[["wool",8]],"get":[["silver",2]],"note":""}}]},{"t":"line","who":"Rival","text":"That's my whole margin!","scene":"Scene 5 — The kārum","focus":["rival","annoyed"],"tem":"smirk","beats":[]},{"t":"line","who":"Buyer","text":"(eating dates) Please, continue.","scene":"Scene 5 — The kārum","focus":["buyer","amused"],"tem":"smirk","beats":[{"card":{"kind":"trade","state":"accepted","who":"Buyer","give":[["wool",8]],"get":[["silver",2]],"note":""},"d":[["wool",-8],["silver",2]]}]},{"t":"line","who":"","text":"The buyer pays the entertainment fee in dates.","scene":"Scene 5 — The kārum","focus":["buyer","amused"],"tem":"smirk","beats":[{"d":[["dates",2]]}]},{"t":"line","who":"","text":"Lesson three: when everyone trades in one place, nobody sets the price. The crowd does.","scene":"Scene 5 — The kārum","focus":["rival","annoyed"],"tem":"smirk","beats":[]},{"t":"line","who":"Tamkar","text":"So the price isn't mine to set anymore... The crowd sets it. I just have to be faster.","scene":"Scene 5 — The kārum","focus":["tamkar","thinking"],"tem":"thinking","beats":[]},{"t":"scene","title":"Hook","beats":[{"snap":{"c":{"pot":160,"silver":5,"barley":10,"tablet":1,"weights":1,"dates":2},"o":["pot","tablet","barley","weights","silver","dates"]}}]},{"t":"line","who":"Farmer","text":"I need grain for sowing. Now. I'll pay after the harvest.","scene":"Hook","focus":["farmer","hopeful"],"tem":"thinking","beats":[]},{"t":"line","who":"Tamkar","text":"You don't have silver.","scene":"Hook","focus":["tamkar","deadpan"],"tem":"deadpan","beats":[]},{"t":"line","who":"Farmer","text":"No. But I have a promise.","scene":"Hook","focus":["farmer","neutral"],"tem":"deadpan","beats":[{"card":{"kind":"offer","state":"pending","who":"Farmer","tam":false,"give":[["promise",1]],"get":[["barley",10]],"note":""}}]},{"t":"line","who":"Tamkar","text":"A promise?","scene":"Hook","focus":["tamkar","surprised"],"tem":"surprised","beats":[]},{"t":"line","who":"Farmer","text":"Mine. After the harvest. Every grain.","scene":"Hook","focus":["farmer","hopeful"],"tem":"surprised","beats":[]},{"t":"line","who":"Tamkar","text":"(to the scribe) Write that down.","scene":"Hook","focus":["tamkar","smirk"],"tem":"smirk","beats":[{"card":{"kind":"trade","state":"promise","who":"Farmer","give":[["barley",10]],"get":[["promise",1]],"note":""},"d":[["barley",-10],["promise",1]],"reveal":true}]},{"t":"line","who":"","text":"End of Chapter 1.","scene":"Hook","focus":["tamkar","smirk"],"tem":"smirk","beats":[{"snap":{"c":{"pot":160,"silver":5,"tablet":1,"weights":1,"dates":2,"promise":1},"o":["pot","tablet","weights","silver","dates","promise"]}}]}],"items":{"barley":{"name":"Barley","pop":"barley","icon":"img/items/barley.png","icon4":"img/items/barley@4x.png"},"dates":{"name":"Dates","pop":"dates","icon":"img/items/dates.png","icon4":"img/items/dates@4x.png"},"fish":{"name":"Fish","pop":"fish","icon":"img/items/fish.png","icon4":"img/items/fish@4x.png"},"grain":{"name":"Grain","pop":"grain","icon":"img/items/grain.png","icon4":"img/items/grain@4x.png"},"old_fish":{"name":"Yesterday's fish","pop":"yesterday's fish","icon":"img/items/old_fish.png","icon4":"img/items/old_fish@4x.png"},"pot":{"name":"Pots","pop":"pots","icon":"img/items/pot.png","icon4":"img/items/pot@4x.png"},"promise":{"name":"Promise","pop":"promise","icon":"img/items/promise.png","icon4":"img/items/promise@4x.png"},"scales":{"name":"Scales","pop":"scales","icon":"img/items/scales.png","icon4":"img/items/scales@4x.png"},"silver":{"name":"Silver","pop":"silver","icon":"img/items/silver.png","icon4":"img/items/silver@4x.png"},"silver_wire":{"name":"Silver wire","pop":"silver wire","icon":"img/items/silver_wire.png","icon4":"img/items/silver_wire@4x.png"},"tablet":{"name":"Clay tablet","pop":"clay tablet","icon":"img/items/tablet.png","icon4":"img/items/tablet@4x.png"},"weights":{"name":"Weights","pop":"weights","icon":"img/items/weights.png","icon4":"img/items/weights@4x.png"},"wool":{"name":"Wool","pop":"wool","icon":"img/items/wool.png","icon4":"img/items/wool@4x.png"}},"portraits":{"buyer":{"amused":"img/portraits/buyer_amused.png","neutral":"img/portraits/buyer_neutral.png"},"farmer":{"hopeful":"img/portraits/farmer_hopeful.png","neutral":"img/portraits/farmer_neutral.png"},"father":{"neutral":"img/portraits/father_neutral.png","skeptical":"img/portraits/father_skeptical.png"},"fisherman":{"disappointed":"img/portraits/fisherman_disappointed.png","neutral":"img/portraits/fisherman_neutral.png"},"rival":{"annoyed":"img/portraits/rival_annoyed.png","smug":"img/portraits/rival_smug.png"},"scribe":{"bored":"img/portraits/scribe_bored.png","eyebrow":"img/portraits/scribe_eyebrow.png"},"tamkar":{"deadpan":"img/portraits/tamkar_deadpan.png","laughing":"img/portraits/tamkar_laughing.png","neutral":"img/portraits/tamkar_neutral.png","smirk":"img/portraits/tamkar_smirk.png","surprised":"img/portraits/tamkar_surprised.png","thinking":"img/portraits/tamkar_thinking.png"}},"detail":"img/items/promise_detail.png"};
 const STEPS=DATA.steps,ITEMS=DATA.items,PORT=DATA.portraits;
 STEPS.unshift({t:'cover'});
@@ -352,19 +363,30 @@ function setPortraits(i,dimAll){
  /* an OFFER card by another character puts that character's portrait on the right */
  const ro=ROFF[i];
  if(ro&&PORT[ro])f=(f&&f.k===ro)?f:{k:ro,e:(f&&f.k===ro)?f.e:defEmo(ro)};
- if(!f){por.classList.add('away');por2.classList.remove('on');return}
+ if(!f){por.classList.add('away');por2.classList.remove('on');por.classList.remove('back');por2.classList.remove('back');return}
  const tu=pick('tamkar',TEM[i]);if(tu&&!por.src.endsWith(tu))por.src=tu;
  por.classList.remove('away');
  const other=f.k!=='tamkar';
- por.classList.toggle('dim',dimAll||other);
- if(other){const u=pick(f.k,f.e);if(u){if(!por2.src.endsWith(u))por2.src=u;por2.classList.add('on');por2.classList.toggle('dim',!!dimAll)}else por2.classList.remove('on')}
- else por2.classList.remove('on')}
+ por.classList.toggle('dim',!!dimAll);
+ let shown2=false;
+ if(other){const u=pick(f.k,f.e);if(u){if(!por2.src.endsWith(u))por2.src=u;por2.classList.add('on');por2.classList.toggle('dim',!!dimAll);shown2=true}else por2.classList.remove('on')}
+ else por2.classList.remove('on');
+ /* speaker focus: narration or Tamkar speaking -> Tamkar in front; another character speaking -> that one in front */
+ const spk=(STEPS[i].who||'').trim().toLowerCase();
+ const tamFront=!spk||spk==='tamkar';
+ const both=shown2&&!dimAll;
+ por.classList.toggle('back',both&&!tamFront);
+ por2.classList.toggle('back',both&&tamFront)}
 new ResizeObserver(()=>{document.documentElement.style.setProperty('--boxtop',(innerHeight-box.getBoundingClientRect().top)+'px')}).observe(box);
 
 function setCard(k,t,s){card.querySelector('.k').textContent=k;card.querySelector('.t').textContent=t;card.querySelector('.s').textContent=s||'';card.classList.add('on')}
-function typeIt(str){clearInterval(typeTimer);let n=0;text.textContent='';
+let typing=false;
+function typeIt(str){clearInterval(typeTimer);let n=0;text.textContent='';typing=false;
  if(REDUCED){text.textContent=str;return}
- typeTimer=setInterval(()=>{n+=2;text.textContent=str.slice(0,n);if(n>=str.length)clearInterval(typeTimer)},16)}
+ typing=true;
+ typeTimer=setInterval(()=>{n+=2;text.textContent=str.slice(0,n);if(n>=str.length){clearInterval(typeTimer);typing=false}},16)}
+/* VN convention: while the line is still typing, the first advance completes it */
+function finishTyping(){if(!typing)return false;clearInterval(typeTimer);typing=false;text.textContent=STEPS[cur].text||'';return true}
 function show(i){
  if(i===cur)return;const prev=cur;cur=i;const s=STEPS[i];
  const sc=sceneOf[i];const sh=SHIFT[sc%SHIFT.length];
@@ -394,10 +416,24 @@ function onScroll(){
  show(idx);if(scrollY>20)hint.style.opacity=0;
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
-function go(d){const k=track.children;const t=Math.max(0,Math.min(STEPS.length-1,cur+d));let top=0;for(let i=0;i<t;i++)top+=k[i].offsetHeight;scrollTo({top:Math.max(0,top-innerHeight*0.3+5),behavior:'smooth'})}
-addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(-1)}});
-$('stage').addEventListener('click',()=>go(1));
+function stepTop(t){const k=track.children;let top=0;for(let i=0;i<t;i++)top+=k[i].offsetHeight;return Math.max(0,top-innerHeight*0.3+5)}
+/* click / key advance: smooth-scroll to the neighbouring step's position, so all state stays scroll-derived */
+let target=null,targetT=0;
+function go(d){
+ if(d>0&&finishTyping())return;
+ const base=(target!==null&&performance.now()-targetT<1500)?target:cur;
+ const t=Math.max(0,Math.min(STEPS.length-1,base+d));
+ if(t===base&&target===null)return;
+ target=t;targetT=performance.now();
+ scrollTo({top:stepTop(t),behavior:REDUCED?'auto':'smooth'})}
+/* a manual scroll (wheel / swipe) drops the click target, so the next click continues from wherever the scroll ended */
+addEventListener('wheel',()=>{target=null},{passive:true});addEventListener('touchmove',()=>{target=null},{passive:true});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(['ArrowDown','ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+ if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+/* #track (the tall scroll spacer) sits above the fixed #stage, so listen on the document */
+document.addEventListener('click',e=>{if(getSelection&&String(getSelection()))return;go(1)});
 const q=new URLSearchParams(location.search);
-if(q.has('step')){requestAnimationFrame(()=>{const k=track.children;let top=0;for(let i=0;i<+q.get('step');i++)top+=k[i].offsetHeight;scrollTo(0,top-innerHeight*0.3+5);onScroll();clearInterval(typeTimer);text.textContent=STEPS[cur].text||''})}
+if(q.has('step')){requestAnimationFrame(()=>{const k=track.children;let top=0;for(let i=0;i<+q.get('step');i++)top+=k[i].offsetHeight;scrollTo(0,top-innerHeight*0.3+5);onScroll();clearInterval(typeTimer);typing=false;text.textContent=STEPS[cur].text||''})}
 onScroll();
 </script></body></html>

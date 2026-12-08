@@ -4,10 +4,12 @@
 <title>Tamkar — Chapter 1: The Man Who Needed Nothing</title>
 <meta name="description" content="Ur, c. 2000 BC. A potter's son discovers barter, silver, trust, middlemen and markets. Scroll to read.">
 <meta name="theme-color" content="#1b1d3a">
-<!-- tamkar-v2 -->
+<!-- tamkar-v3 -->
 <style>
+@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/Geist-Italic-Variable.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{background:#120f1c;color:#fff;font-family:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 #track{position:relative}
 .step{height:70vh}
 .step.scene{height:90vh}
@@ -31,7 +33,8 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 #box.narr #who{left:clamp(18px,3vw,36px)}
 #text{font-size:clamp(17px,2.05vw,28px);line-height:1.5;text-shadow:0 1px 0 rgba(0,0,0,.5);min-height:3em}
 #text.narr{font-style:italic;color:#f1e6cf}
-#arrow{position:absolute;right:22px;bottom:14px;width:0;height:0;border:9px solid transparent;border-top:12px solid #fff;border-bottom:0;animation:bob 1s infinite}
+body{cursor:pointer}
+#arrow{position:absolute;right:22px;bottom:14px;cursor:pointer;width:0;height:0;border:9px solid transparent;border-top:12px solid #fff;border-bottom:0;animation:bob 1s infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
 #card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vw;
  background:radial-gradient(ellipse at center,rgba(15,10,25,.55),rgba(15,10,25,.85));opacity:0;pointer-events:none;transition:opacity .6s}
@@ -65,7 +68,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 /* panel */
 #bag{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:U(40);top:U(70);width:U(440);height:U(200);z-index:4;
  background:rgba(9,15,38,.84);border:1px solid rgba(120,150,210,.27);border-radius:U(6);box-shadow:0 U(6) U(24) rgba(0,0,0,.35);
- font-family:"Liberation Sans",Arial,Helvetica,sans-serif;transition:opacity .4s,border-color .5s,box-shadow .5s}
+ font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif;transition:opacity .4s,border-color .5s,box-shadow .5s}
 #bag.off{opacity:0}
 #bag::before{content:"";position:absolute;left:0;right:0;top:0;height:U(3);background:linear-gradient(90deg,rgba(205,222,255,.47),#CDDEFF 50%,rgba(205,222,255,.47));border-radius:U(6) U(6) 0 0}
 #bag .tab{position:absolute;left:U(20);top:0;transform:translateY(-50%);height:U(48);display:flex;align-items:center;padding:0 U(18);background:rgba(12,20,50,.92);
@@ -87,7 +90,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 .slot.promise{border:U(2) solid #FFD36A;background:#342810;box-shadow:0 0 U(10) rgba(255,211,106,.45)}
 .slot.promise .n{color:#FFD36A}
 /* popups */
-#pops{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:U(40);top:U(310);width:0;height:0;z-index:8;pointer-events:none;font-family:"Liberation Sans",Arial,Helvetica,sans-serif}
+#pops{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:U(40);top:U(310);width:0;height:0;z-index:8;pointer-events:none;font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif}
 .pop{position:absolute;right:0;height:U(80);display:flex;align-items:center;gap:U(16);padding:0 U(22) 0 U(20);white-space:nowrap;
  background:rgba(9,15,38,.92);border:U(2) solid;border-left:U(8) solid;border-radius:U(6);font-weight:700;font-size:U(34);opacity:0}
 .pop img{width:U(64);height:U(64);image-rendering:pixelated}
@@ -97,7 +100,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 /* trade / offer card */
 #offer{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;right:U(70);bottom:calc(var(--boxtop,26vh) + U(70));width:U(560);height:U(200);z-index:4;
  background:rgba(9,15,38,.84);border:U(2) solid #C8DCFF;border-radius:U(6);opacity:0;pointer-events:none;transition:opacity .2s,border-color .25s,box-shadow .25s;
- font-family:"Liberation Sans",Arial,Helvetica,sans-serif;color:#F5F7FF}
+ font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif;color:#F5F7FF}
 #offer.on{opacity:1}#offer.hide{opacity:0}
 #offer .tab{position:absolute;left:U(20);top:0;transform:translateY(-50%);height:U(44);display:flex;align-items:center;padding:0 U(16);background:rgba(12,20,50,.95);
  border:U(2) solid;border-color:inherit;border-radius:U(4);font-weight:700;font-size:U(26);white-space:nowrap;color:#F5F7FF}
@@ -139,7 +142,7 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
 #offer.st-price .eq{display:block;font-size:U(46);font-weight:700;color:#FFD36A;margin:U(-28) U(6) 0}
 #offer.compact .cs{width:U(58);height:U(58)}#offer.compact .cs img{width:U(50);height:U(50)}
 /* promise reveal */
-#rev{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;font-family:"Liberation Sans",Arial,Helvetica,sans-serif}
+#rev{--u:min(calc(100vw/1920),calc(100vh/1080));position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;font-family:Geist,"Liberation Sans",Arial,Helvetica,sans-serif}
 #rev.on{opacity:1}
 #rev .rays{position:absolute;left:50%;top:35%;width:U(1100);height:U(1100);margin:U(-550) 0 0 U(-550);border-radius:50%;
  background:repeating-conic-gradient(rgba(255,211,106,.15) 0 11.25deg,transparent 11.25deg 22.5deg);
@@ -181,7 +184,15 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
  #stage.othercard #offer{bottom:auto;top:U(300)}
  #stage.othercard #portrait2{height:min(50vh,90vw)}
 }
-@media (prefers-reduced-motion:reduce){#rev .rays{animation:none}.slot,#portrait2{transition:none}}
+/* ---- v3: speaker focus (VN convention). Both on screen: the speaker is in front, full brightness;
+   the other goes behind (under Tamkar / the dialogue box), brightness(.6), shifted toward its own edge. ~250ms ---- */
+#portrait{transition:filter .25s,transform .25s,translate .25s,opacity .6s}
+#portrait.dim{filter:brightness(.6) saturate(.75)}
+#portrait2{transition:opacity .35s,transform .4s,right .45s,filter .25s,translate .25s}
+#portrait.back{z-index:1;filter:brightness(.6) saturate(.75);translate:-4vw 0}
+#portrait2.back{z-index:1;filter:brightness(.6) saturate(.75);translate:5vw 0}
+@media (min-aspect-ratio:1/1){#portrait.back{translate:-1.5vw 0}#portrait2.back{translate:2.5vw 0}}
+@media (prefers-reduced-motion:reduce){#portrait,#portrait2{transition:none}#rev .rays{animation:none}.slot{transition:none}}
 </style></head><body>
 <div id="stage">
  <div id="bg"></div>
@@ -203,12 +214,12 @@ html,body{background:#120f1c;color:#fff;font-family:-apple-system,BlinkMacSystem
  <div id="pops"></div>
  <div id="card"><div class="k"></div><div class="t"></div><div class="s"></div></div>
  <div id="prog"></div>
- <div id="hint">Scroll to read</div>
+ <div id="hint">Scroll or tap to read</div>
 </div>
 <div id="ruler"></div>
 <div id="track"></div>
 <script>
-/* tamkar-v2 — generated by build.py from template.html + chapter1_en.md. Do not edit index.html by hand. */
+/* tamkar-v3 — generated by build.py from template.html + chapter1_en.md. Do not edit index.html by hand. */
 const DATA=/*__DATA__*/null;
 const STEPS=DATA.steps,ITEMS=DATA.items,PORT=DATA.portraits;
 STEPS.unshift({t:'cover'});
@@ -352,19 +363,30 @@ function setPortraits(i,dimAll){
  /* an OFFER card by another character puts that character's portrait on the right */
  const ro=ROFF[i];
  if(ro&&PORT[ro])f=(f&&f.k===ro)?f:{k:ro,e:(f&&f.k===ro)?f.e:defEmo(ro)};
- if(!f){por.classList.add('away');por2.classList.remove('on');return}
+ if(!f){por.classList.add('away');por2.classList.remove('on');por.classList.remove('back');por2.classList.remove('back');return}
  const tu=pick('tamkar',TEM[i]);if(tu&&!por.src.endsWith(tu))por.src=tu;
  por.classList.remove('away');
  const other=f.k!=='tamkar';
- por.classList.toggle('dim',dimAll||other);
- if(other){const u=pick(f.k,f.e);if(u){if(!por2.src.endsWith(u))por2.src=u;por2.classList.add('on');por2.classList.toggle('dim',!!dimAll)}else por2.classList.remove('on')}
- else por2.classList.remove('on')}
+ por.classList.toggle('dim',!!dimAll);
+ let shown2=false;
+ if(other){const u=pick(f.k,f.e);if(u){if(!por2.src.endsWith(u))por2.src=u;por2.classList.add('on');por2.classList.toggle('dim',!!dimAll);shown2=true}else por2.classList.remove('on')}
+ else por2.classList.remove('on');
+ /* speaker focus: narration or Tamkar speaking -> Tamkar in front; another character speaking -> that one in front */
+ const spk=(STEPS[i].who||'').trim().toLowerCase();
+ const tamFront=!spk||spk==='tamkar';
+ const both=shown2&&!dimAll;
+ por.classList.toggle('back',both&&!tamFront);
+ por2.classList.toggle('back',both&&tamFront)}
 new ResizeObserver(()=>{document.documentElement.style.setProperty('--boxtop',(innerHeight-box.getBoundingClientRect().top)+'px')}).observe(box);
 
 function setCard(k,t,s){card.querySelector('.k').textContent=k;card.querySelector('.t').textContent=t;card.querySelector('.s').textContent=s||'';card.classList.add('on')}
-function typeIt(str){clearInterval(typeTimer);let n=0;text.textContent='';
+let typing=false;
+function typeIt(str){clearInterval(typeTimer);let n=0;text.textContent='';typing=false;
  if(REDUCED){text.textContent=str;return}
- typeTimer=setInterval(()=>{n+=2;text.textContent=str.slice(0,n);if(n>=str.length)clearInterval(typeTimer)},16)}
+ typing=true;
+ typeTimer=setInterval(()=>{n+=2;text.textContent=str.slice(0,n);if(n>=str.length){clearInterval(typeTimer);typing=false}},16)}
+/* VN convention: while the line is still typing, the first advance completes it */
+function finishTyping(){if(!typing)return false;clearInterval(typeTimer);typing=false;text.textContent=STEPS[cur].text||'';return true}
 function show(i){
  if(i===cur)return;const prev=cur;cur=i;const s=STEPS[i];
  const sc=sceneOf[i];const sh=SHIFT[sc%SHIFT.length];
@@ -394,10 +416,24 @@ function onScroll(){
  show(idx);if(scrollY>20)hint.style.opacity=0;
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
-function go(d){const k=track.children;const t=Math.max(0,Math.min(STEPS.length-1,cur+d));let top=0;for(let i=0;i<t;i++)top+=k[i].offsetHeight;scrollTo({top:Math.max(0,top-innerHeight*0.3+5),behavior:'smooth'})}
-addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(-1)}});
-$('stage').addEventListener('click',()=>go(1));
+function stepTop(t){const k=track.children;let top=0;for(let i=0;i<t;i++)top+=k[i].offsetHeight;return Math.max(0,top-innerHeight*0.3+5)}
+/* click / key advance: smooth-scroll to the neighbouring step's position, so all state stays scroll-derived */
+let target=null,targetT=0;
+function go(d){
+ if(d>0&&finishTyping())return;
+ const base=(target!==null&&performance.now()-targetT<1500)?target:cur;
+ const t=Math.max(0,Math.min(STEPS.length-1,base+d));
+ if(t===base&&target===null)return;
+ target=t;targetT=performance.now();
+ scrollTo({top:stepTop(t),behavior:REDUCED?'auto':'smooth'})}
+/* a manual scroll (wheel / swipe) drops the click target, so the next click continues from wherever the scroll ended */
+addEventListener('wheel',()=>{target=null},{passive:true});addEventListener('touchmove',()=>{target=null},{passive:true});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(['ArrowDown','ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+ if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+/* #track (the tall scroll spacer) sits above the fixed #stage, so listen on the document */
+document.addEventListener('click',e=>{if(getSelection&&String(getSelection()))return;go(1)});
 const q=new URLSearchParams(location.search);
-if(q.has('step')){requestAnimationFrame(()=>{const k=track.children;let top=0;for(let i=0;i<+q.get('step');i++)top+=k[i].offsetHeight;scrollTo(0,top-innerHeight*0.3+5);onScroll();clearInterval(typeTimer);text.textContent=STEPS[cur].text||''})}
+if(q.has('step')){requestAnimationFrame(()=>{const k=track.children;let top=0;for(let i=0;i<+q.get('step');i++)top+=k[i].offsetHeight;scrollTo(0,top-innerHeight*0.3+5);onScroll();clearInterval(typeTimer);typing=false;text.textContent=STEPS[cur].text||''})}
 onScroll();
 </script></body></html>
